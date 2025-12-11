@@ -1,18 +1,34 @@
 terraform {
+  required_version = ">= 1.5.0"
+
   required_providers {
     google = {
-      source = "hashicorp/google"
-      version = "3.85.0"
+      source  = "hashicorp/google"
+      version = "~> 5.32"
+    }
+    google-beta = {
+      source  = "hashicorp/google-beta"
+      version = "~> 5.32"
+    }
+    time = {
+      source  = "hashicorp/time"
+      version = "~> 0.9"
     }
   }
 }
 
 provider "google" {
-  # Configuration options
-  project = "terraform-gcp-326702"
-  region = "us-central1"
-  zone = "us-central1-a"
-  credentials = "keys.json"
+  project     = var.project_id
+  region      = var.region
+  zone        = var.zone
+  credentials = file(var.credentials_file)
+}
+
+provider "google-beta" {
+  project     = var.project_id
+  region      = var.region
+  zone        = var.zone
+  credentials = file(var.credentials_file)
 }
 
 
